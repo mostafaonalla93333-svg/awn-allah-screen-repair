@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+awn_allah.db
+uploads/*
+.env

@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: awn-allah-screen-repair
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.2
+      - key: DATA_DIR
+        value: /var/data
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_PASSWORD
+        sync: false
+    disk:
+      name: awn-allah-data
+      mountPath: /var/data
+      sizeGB: 1
